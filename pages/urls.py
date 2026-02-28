@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import CartRemoveAllView, CartView, ImageViewFactory, ProductIndexView, ProductShowView, homePageView, AboutPageView, ProductCreateView, ContactPageView
+from .views import CartRemoveAllView, CartView, ImageViewFactory, ProductIndexView, ProductShowView, homePageView, AboutPageView, ProductCreateView, ContactPageView, ImageViewNoDI
 from .utils import ImageLocalStorage
 from django.views.generic import TemplateView
 
@@ -18,4 +18,6 @@ path('cart/add/<str:product_id>', CartView.as_view(), name='cart_add'),
 path('cart/removeAll', CartRemoveAllView.as_view(), name='cart_removeAll'),
 path('image/', ImageViewFactory(ImageLocalStorage()).as_view(), name='image_index'),
 path('image/save', ImageViewFactory(ImageLocalStorage()).as_view(), name='image_save'),
+path('imagenotdi/', ImageViewNoDI.as_view(), name='imagenodi_index'),
+path('image/save', ImageViewNoDI.as_view(), name='imagenodi_save'),
 ]
