@@ -168,7 +168,7 @@ class CartRemoveAllView(View):
     
 def ImageViewFactory(image_storage):
     class ImageView(View):
-        template_name = 'images/index.html'
+        template_name = 'pages/images/index.html'
         
         def get(self, request):
             image_url = request.session.get('image_url', '')

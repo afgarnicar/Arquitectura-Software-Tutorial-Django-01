@@ -1,5 +1,6 @@
 from django.urls import path
 from .views import CartRemoveAllView, CartView, ImageViewFactory, ProductIndexView, ProductShowView, homePageView, AboutPageView, ProductCreateView, ContactPageView
+from .utils import ImageLocalStorage
 from django.views.generic import TemplateView
 
 urlpatterns = [
