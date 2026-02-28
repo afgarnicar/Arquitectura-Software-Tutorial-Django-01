@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import ProductIndexView, ProductShowView, homePageView, AboutPageView, ProductCreateView, ContactPageView
+from .views import CartRemoveAllView, CartView, ProductIndexView, ProductShowView, homePageView, AboutPageView, ProductCreateView, ContactPageView
 from django.views.generic import TemplateView
 
 urlpatterns = [
@@ -12,5 +12,7 @@ urlpatterns = [
     path("products/created",TemplateView.as_view(template_name="pages/products/success.html"),
 name="product-created",
 ),
-    
+path('cart/', CartView.as_view(), name='cart_index'),  
+path('cart/add/<str:product_id>', CartView.as_view(), name='cart_add'),
+path('cart/removeAll', CartRemoveAllView.as_view(), name='cart_removeAll'),
 ]
