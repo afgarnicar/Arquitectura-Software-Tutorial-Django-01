@@ -124,7 +124,7 @@ class ProductListView(ListView):
 
 
 class CartView(View):
-    template_name = 'cart/index.html'
+    template_name = 'pages/cart/index.html'
     
     def get(self, request):
         # Simulated database for products
